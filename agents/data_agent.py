@@ -198,25 +198,25 @@ memory = MemorySaver()
 data_agent = build_data_agent_graph().compile(checkpointer=memory)
 
 
-if __name__ == "__main__":
+# if __name__ == "__main__":
 
-    data_agent_flow_graph = data_agent.get_graph().draw_mermaid_png()
-    with open("data_agent_graph.png", "wb") as f:
-        f.write(data_agent_flow_graph)
+#     data_agent_flow_graph = data_agent.get_graph().draw_mermaid_png()
+#     with open("data_agent_graph.png", "wb") as f:
+#         f.write(data_agent_flow_graph)
 
-    config = {"configurable": {"thread_id": "phase4_demo"}}
+#     config = {"configurable": {"thread_id": "phase4_demo"}}
 
-    turns = [
-        "Hi! What can you help me with?",
-        "Which payment method generated the highest total revenue in analytics_revenue_by_method?",
-        "And which one generated the lowest?",
-        "List the CSV files currently available in extract and transform folders.",
-    ]
+#     turns = [
+#         "Hi! What can you help me with?",
+#         "Which payment method generated the highest total revenue in analytics_revenue_by_method?",
+#         "And which one generated the lowest?",
+#         "List the CSV files currently available in extract and transform folders.",
+#     ]
 
-    for i, q in enumerate(turns, start=1):
-        print(f"\n================ Turn {i}: {q} ================")
-        res = data_agent.invoke({"user_question": q}, config=config)
-        print(f"Route: {res['route']} ({res['route_reason']})")
-        if res["generated_sql_query"]:
-            print(f"SQL: {res['generated_sql_query']}")
-        print(f"Answer: {res['final_answer']}")
+#     for i, q in enumerate(turns, start=1):
+#         print(f"\n================ Turn {i}: {q} ================")
+#         res = data_agent.invoke({"user_question": q}, config=config)
+#         print(f"Route: {res['route']} ({res['route_reason']})")
+#         if res["generated_sql_query"]:
+#             print(f"SQL: {res['generated_sql_query']}")
+#         print(f"Answer: {res['final_answer']}")

@@ -134,14 +134,14 @@ class DatabaseUtil:
 db_util = DatabaseUtil()
 
 
-if __name__ == "__main__":
-    print("--- Testing PostgreSQL Connection & Schema ---")
-    schema = db_util.schema_details("public")
-    print(schema[:600], "\n... [truncated]\n")
+# if __name__ == "__main__":
+#     print("--- Testing PostgreSQL Connection & Schema ---")
+#     schema = db_util.schema_details("public")
+#     print(schema[:600], "\n... [truncated]\n")
 
-    print("--- Testing execute_sql ---")
-    res = db_util.execute_sql("SELECT COUNT(*) AS total_users FROM public.users;")
-    print("Valid query:", res)
+#     print("--- Testing execute_sql ---")
+#     res = db_util.execute_sql("SELECT COUNT(*) AS total_users FROM public.users;")
+#     print("Valid query:", res)
 
-    bad_res = db_util.execute_sql("SELECT * FROM public.non_existent_table;")
-    print("Error handling:", bad_res)
+#     bad_res = db_util.execute_sql("SELECT * FROM public.non_existent_table;")
+#     print("Error handling:", bad_res)

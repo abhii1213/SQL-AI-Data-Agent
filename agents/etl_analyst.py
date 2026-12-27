@@ -71,19 +71,19 @@ def build_etl_analyst_graph():
 etl_analyst = build_etl_analyst_graph().compile()
 
 
-if __name__ == "__main__":
+# if __name__ == "__main__":
 
-    # uncomment the following lines to generate a PNG of the ETL Analyst flow graph
-    # etl_analyst_flow_graph = etl_analyst.get_graph().draw_mermaid_png()
-    # with open("etl_analyst_graph.png", "wb") as f:
-    #     f.write(etl_analyst_flow_graph)
+#     # uncomment the following lines to generate a PNG of the ETL Analyst flow graph
+#     # etl_analyst_flow_graph = etl_analyst.get_graph().draw_mermaid_png()
+#     # with open("etl_analyst_graph.png", "wb") as f:
+#     #     f.write(etl_analyst_flow_graph)
 
-    print("=== Test: End-to-End Extract -> Transform -> Load ===")
-    prompt = (
-    "Extract the users table to users_backup.csv, filter for active users only into "
-    "active_users.csv, and load active_users.csv directly back into a new active_users postgres table."
-    )
+#     print("=== Test: End-to-End Extract -> Transform -> Load ===")
+#     prompt = (
+#     "Extract the users table to users_backup.csv, filter for active users only into "
+#     "active_users.csv, and load active_users.csv directly back into a new active_users postgres table."
+#     )
 
 
-    result = etl_analyst.invoke({"user_question": prompt})
-    print("\nFinal ETL Summary:\n", result["final_answer"])
+#     result = etl_analyst.invoke({"user_question": prompt})
+#     print("\nFinal ETL Summary:\n", result["final_answer"])

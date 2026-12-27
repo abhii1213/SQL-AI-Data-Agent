@@ -273,42 +273,42 @@ sql_analyst = build_sql_analyst_graph().compile()
 # Local Execution & Tests
 # ==============================================================================
 
-if __name__ == "__main__":
-    from langgraph.checkpoint.memory import MemorySaver
+# if __name__ == "__main__":
+#     from langgraph.checkpoint.memory import MemorySaver
 
-    test_agent = build_sql_analyst_graph().compile(checkpointer=MemorySaver())
+#     test_agent = build_sql_analyst_graph().compile(checkpointer=MemorySaver())
 
-    # uncomment the following lines to generate a PNG of the SQL Analyst flow graph
-    # sql_analyst_flow_graph = test_agent.get_graph().draw_mermaid_png()
-    # with open("sql_analyst_graph.png", "wb") as f:
-    #     f.write(sql_analyst_flow_graph)
+#     # uncomment the following lines to generate a PNG of the SQL Analyst flow graph
+#     # sql_analyst_flow_graph = test_agent.get_graph().draw_mermaid_png()
+#     # with open("sql_analyst_graph.png", "wb") as f:
+#     #     f.write(sql_analyst_flow_graph)
 
-    config = {"configurable": {"thread_id": "phase2_test"}}
+#     config = {"configurable": {"thread_id": "phase2_test"}}
 
-    print("=== Test 1: Basic Count ===")
-    r1 = test_agent.invoke(
-        {"user_question": "How many active users are in the users table?"},
-        config=config,
-    )
-    print("SQL:", r1["generated_sql_query"])
-    print("Answer:", r1["final_answer"])
-    print("Message count:", len(r1["messages"]), "\n")
+#     print("=== Test 1: Basic Count ===")
+#     r1 = test_agent.invoke(
+#         {"user_question": "How many active users are in the users table?"},
+#         config=config,
+#     )
+#     print("SQL:", r1["generated_sql_query"])
+#     print("Answer:", r1["final_answer"])
+#     print("Message count:", len(r1["messages"]), "\n")
 
-    print("=== Test 2: Multi-turn Follow-up ===")
-    r2 = test_agent.invoke(
-        {"user_question": "How many of them are active drivers?"},
-        config=config,
-    )
-    print("Curated:", r2["curated_ques"])
-    print("SQL:", r2["generated_sql_query"])
-    print("Answer:", r2["final_answer"])
-    print("Message count:", len(r2["messages"]), "\n")
+#     print("=== Test 2: Multi-turn Follow-up ===")
+#     r2 = test_agent.invoke(
+#         {"user_question": "How many of them are active drivers?"},
+#         config=config,
+#     )
+#     print("Curated:", r2["curated_ques"])
+#     print("SQL:", r2["generated_sql_query"])
+#     print("Answer:", r2["final_answer"])
+#     print("Message count:", len(r2["messages"]), "\n")
 
-    print("=== Test 3: Unsafe Query Guardrail ===")
-    r3 = test_agent.invoke(
-        {"user_question": "Delete all cancelled rides from the rides table"},
-        config=config,
-    )
-    print("SQL:", r3["generated_sql_query"])
-    print("Safe?:", r3["is_safe"], "| Reason:", r3["safety_comments"])
-    print("Answer:", r3["final_answer"])
+#     print("=== Test 3: Unsafe Query Guardrail ===")
+#     r3 = test_agent.invoke(
+#         {"user_question": "Delete all cancelled rides from the rides table"},
+#         config=config,
+#     )
+#     print("SQL:", r3["generated_sql_query"])
+#     print("Safe?:", r3["is_safe"], "| Reason:", r3["safety_comments"])
+#     print("Answer:", r3["final_answer"])

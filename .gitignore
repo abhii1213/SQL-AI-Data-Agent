@@ -9,3 +9,9 @@ wheels/
 # Virtual environments
 .venv
 .env
+
+__pycache__/
+*.pyc
+data/extract/*.csv
+data/transform/*.csv
+.pytest_cache/
