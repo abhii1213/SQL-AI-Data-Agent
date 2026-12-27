@@ -33,9 +33,12 @@ def clean_sql(raw_sql: str) -> str:
 
 
 def curate_question(state: SQLAgentState) -> dict:
-    recent_history = "\n".join(
-        f"{msg.type}: {msg.content}" for msg in state.messages[-6:]
-    )
+    history_lines = []
+    for msg in state.messages[-6:]:
+        history_lines.append(f"{msg.type}: {msg.content}")
+
+    recent_history = "\n".join(history_lines)
+
 
     llm = pick_llm("low")
     prompt = (
@@ -197,14 +200,20 @@ def represent_final_answer(state: SQLAgentState) -> dict:
 
 
 def route_after_judge(state: SQLAgentState) -> str:
+    # Run the query if safe; otherwise block it and cancel
     return "execute_sql" if state.is_safe.lower() == "yes" else "canceled_sql"
 
 
 def route_after_execute(state: SQLAgentState) -> str:
+    # If the query succeeded, format the final answer
     if state.execution_result.get("success"):
         return "represent_final_answer"
+
+    # If it failed and retries remain, loop back to fix the SQL
     if state.retry_count < MAX_RETRIES:
         return "generate_sql"
+
+    # Otherwise stop retrying and report the failure
     return "represent_final_answer"
 
 
@@ -268,11 +277,17 @@ if __name__ == "__main__":
     from langgraph.checkpoint.memory import MemorySaver
 
     test_agent = build_sql_analyst_graph().compile(checkpointer=MemorySaver())
+
+    # uncomment the following lines to generate a PNG of the SQL Analyst flow graph
+    # sql_analyst_flow_graph = test_agent.get_graph().draw_mermaid_png()
+    # with open("sql_analyst_graph.png", "wb") as f:
+    #     f.write(sql_analyst_flow_graph)
+
     config = {"configurable": {"thread_id": "phase2_test"}}
 
     print("=== Test 1: Basic Count ===")
     r1 = test_agent.invoke(
-        {"user_question": "How many users are in the users table?"},
+        {"user_question": "How many active users are in the users table?"},
         config=config,
     )
     print("SQL:", r1["generated_sql_query"])

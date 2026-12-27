@@ -26,3 +26,37 @@ class JudgeSchema(BaseModel):
         ..., description="'Yes' if the SQL query is strictly read-only and safe, else 'No'"
     )
     comments: str = Field(..., description="Brief explanation of the safety decision")
+
+
+class ETLAgentState(BaseModel):
+    messages: Annotated[list, add_messages] = Field(
+        default_factory=list, description="ReAct agent message and tool call history"
+    )
+    user_question: str = Field(..., description="ETL instruction from the user")
+    final_answer: str = Field(default="", description="Summary of completed ETL operations")
+
+
+
+class RouterDecision(BaseModel):
+    route: Literal["sql_analyst", "etl_analyst", "general"] = Field(
+        ..., description="Which agent should handle the user's request"
+    )
+    reason: str = Field(..., description="Short one-line reason for the routing choice")
+
+
+class DataAgentState(BaseModel):
+    messages: Annotated[list, add_messages] = Field(
+        default_factory=list, description="Full multi-turn conversation history"
+    )
+    user_question: str = Field(..., description="Latest user message")
+    route: Literal["sql_analyst", "etl_analyst", "general"] = Field(
+        default="general", description="Selected agent route"
+    )
+    route_reason: str = Field(default="", description="Reason for selecting the route")
+    generated_sql_query: str = Field(
+        default="", description="SQL query generated if sql_analyst ran"
+    )
+    sql_execution_result: dict[str, Any] = Field(
+        default_factory=dict, description="Structured SQL output if sql_analyst ran"
+    )
+    final_answer: str = Field(default="", description="Final response shown to the user")
