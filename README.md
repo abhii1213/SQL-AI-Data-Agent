@@ -210,11 +210,6 @@ uv add langgraph langchain langchain-groq python-dotenv pydantic psycopg2-binary
 
 ### 3. Configure environment variables
 
-Copy `.env.example` to `.env` and fill in your credentials:
-
-```powershell
-Copy-Item .env.example .env
-```
 
 ```env
 host=localhost
